@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Miraculous Episode Guide</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #111;
+      color: white;
+      margin: 0;
+    }
+
+    header {
+      background: red;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .episode {
+      background: #222;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .episode:hover {
+      background: #333;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .season {
+      color: #ff4d4d;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border: none;
+      background: red;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  Miraculous Episode Guide
+</header>
+
+<div class="container" id="episodes"></div>
+
+<script>
+const episodes = [
+  {
+    title: "Stormy Weather",
+    season: "Season 1",
+    description: "A weather girl turns into a supervillain.",
+    link: "https://www.disneyplus.com"
+  },
+  {
+    title: "The Bubbler",
+    season: "Season 1",
+    description: "Adrien's friend becomes the Bubbler.",
+    link: "https://www.disneyplus.com"
+  },
+  {
+    title: "Lady Wifi",
+    season: "Season 1",
+    description: "A blogger becomes Lady Wifi.",
+    link: "https://www.disneyplus.com"
+  }
+];
+
+const container = document.getElementById("episodes");
+
+episodes.forEach(ep => {
+  const div = document.createElement("div");
+  div.className = "episode";
+
+  div.innerHTML = `
+    <div class="title">${ep.title}</div>
+    <div class="season">${ep.season}</div>
+    <p>${ep.description}</p>
+    <button onclick="window.open('${ep.link}')">
+      Watch on Disney+
+    </button>
+  `;
+
+  container.appendChild(div);
+});
+</script>
+
+</body>
+</html>
